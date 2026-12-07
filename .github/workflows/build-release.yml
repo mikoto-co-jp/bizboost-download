@@ -1,5 +1,5 @@
 name: build-release
-# BizBoost 版の exe をビルドし、mac-<sha7> の dmg と合わせて pre-release（build-<sha7>）を作る。
+# BizBoost 版の exe と同じ installer commit の dmg（mac-<sha7>）を作り、合わせて pre-release（build-<sha7>）を作る。
 # 中身は yamatovision/bluelamp-download の build-release.yml（BlueLamp 版と同じ 1 本・箱 n=6105）。
 # このファイルは呼ぶだけ: 版の違いは呼ばれる側の .github/scripts/brand.sh の表が持つ（⛔ ここに写さない）。
 # ⛔ GA（releases/latest）は作らない。GA は promote-release.yml の dispatch でだけ。
@@ -26,3 +26,7 @@ jobs:
       INSTALLER_DEPLOY_KEY: ${{ secrets.INSTALLER_DEPLOY_KEY }}
       GCP_WORKLOAD_IDENTITY_PROVIDER: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
       GCP_SIGNING_SERVICE_ACCOUNT: ${{ secrets.GCP_SIGNING_SERVICE_ACCOUNT }}
+      # n=6253: 呼ばれる側が exe と同じ installer の commit で dmg を作る（release-macos.yml を中で呼ぶ）ので Apple の秘密も渡す
+      APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+      APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+      APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
